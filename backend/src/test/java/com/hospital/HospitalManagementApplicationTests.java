@@ -121,6 +121,32 @@ class HospitalManagementApplicationTests {
         return (String) ((java.util.Map<?, ?>) apiResponse.getData()).get("accessToken");
     }
 
+
+    private void receiveTestStock(String pharmacistToken, String batchNumber) throws Exception {
+        GoodsReceiptDto grn = GoodsReceiptDto.builder()
+                .supplierId(1L)
+                .receiptDate(LocalDate.now())
+                .invoiceNumber("INV-" + batchNumber)
+                .remarks("Test fixture stock receipt")
+                .items(java.util.List.of(
+                        GoodsReceiptItemDto.builder()
+                                .medicineId(1L)
+                                .batchNumber(batchNumber)
+                                .quantityReceived(200)
+                                .purchaseRate(new BigDecimal("15.00"))
+                                .mrp(new BigDecimal("30.00"))
+                                .expiryDate(LocalDate.now().plusYears(2))
+                                .build()
+                ))
+                .build();
+
+        mockMvc.perform(post("/api/pharmacy/goods-receipts")
+                        .header("Authorization", "Bearer " + pharmacistToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(grn)))
+                .andExpect(status().isCreated());
+    }
+
     @Test
     @DisplayName("1. Admin Login Works")
     void testAdminLoginSuccess() throws Exception {
@@ -1115,6 +1141,7 @@ class HospitalManagementApplicationTests {
     @DisplayName("30. Prescription Dispensing using FEFO Algorithm & Stock Deduction")
     void testFefoPrescriptionDispensing() throws Exception {
         String pharmacistToken = getPharmacistToken();
+        receiveTestStock(pharmacistToken, "BATCH-FEFO-TEST");
 
         DispenseRequest dispenseReq = DispenseRequest.builder()
                 .patientId(1L)
@@ -1160,6 +1187,7 @@ class HospitalManagementApplicationTests {
     @DisplayName("32. Patient Medicine Return & Restocking Workflow")
     void testPatientReturnWorkflow() throws Exception {
         String pharmacistToken = getPharmacistToken();
+        receiveTestStock(pharmacistToken, "BATCH-RETURN-TEST");
 
         // First perform a dispensing so a valid dispensing record is guaranteed to exist
         DispenseRequest dispenseReq = DispenseRequest.builder()
@@ -1178,12 +1206,13 @@ class HospitalManagementApplicationTests {
                 .andReturn().getResponse().getContentAsString();
 
         Integer dispensingId = com.jayway.jsonpath.JsonPath.read(dispenseResp, "$.data[0].id");
+        Integer dispensedBatchId = com.jayway.jsonpath.JsonPath.read(dispenseResp, "$.data[0].batchId");
 
         PatientReturnRequest returnReq = PatientReturnRequest.builder()
                 .dispensingId(dispensingId.longValue())
                 .patientId(1L)
                 .medicineId(1L)
-                .batchId(1L)
+                .batchId(dispensedBatchId.longValue())
                 .quantityReturned(2)
                 .isRestocked(true)
                 .reason("Unused medicine returned")

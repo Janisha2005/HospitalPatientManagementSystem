@@ -138,9 +138,9 @@ The project contains both a **React frontend** and a **Spring Boot REST backend*
 | ORM                 | Spring Data JPA / Hibernate |
 | Database            | MySQL 8.4                   |
 | Testing Database    | H2                          |
-| Frontend            | React 18                    |
+| Frontend            | React 19                    |
 | Frontend Build Tool | Vite                        |
-| Routing             | React Router v6             |
+| Routing             | React Router v7             |
 | HTTP Client         | Axios                       |
 | UI Framework        | Bootstrap 5                 |
 | Icons               | Bootstrap Icons             |
@@ -366,7 +366,7 @@ Access to backend APIs is controlled using Spring Security and role-based author
 Install:
 
 * Java 21+
-* Node.js 18+
+* Node.js 22+
 * npm
 * Maven 3.9+
 * MySQL 8+
@@ -379,7 +379,21 @@ Start MySQL and create the application database:
 CREATE DATABASE IF NOT EXISTS hospital_db;
 ```
 
-Configure the database credentials in the backend application configuration.
+Configure the database credentials using `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` environment variables. Set `JWT_SECRET` to a randomly generated secret of at least 32 bytes before starting the backend; the application intentionally has no built-in production JWT secret.
+
+Linux/macOS:
+
+```bash
+export JWT_SECRET="$(openssl rand -base64 48)"
+```
+
+Windows PowerShell (use a securely generated value):
+
+```powershell
+$env:JWT_SECRET = "<your-random-secret-of-at-least-32-bytes>"
+```
+
+Do not commit the secret to Git.
 
 ### 2. Start the Backend
 
