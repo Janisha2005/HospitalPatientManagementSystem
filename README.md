@@ -1,5 +1,14 @@
 # PulseCare HMS — Hospital Management System
 
+<p>
+  <img src="https://img.shields.io/badge/Java-21-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 21">
+  <img src="https://img.shields.io/badge/Spring_Boot-3.2.5-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot">
+  <img src="https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React">
+  <img src="https://img.shields.io/badge/MySQL-8.4-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL">
+  <img src="https://img.shields.io/badge/JWT-RBAC-000000?style=flat-square" alt="JWT and RBAC">
+</p>
+
+
 A full-stack Hospital Management System designed to manage core hospital operations across outpatient care, inpatient care, electronic health records, pharmacy, inventory, billing, and analytics.
 
 The system is built with **Java, Spring Boot, React, and MySQL**, using REST APIs, JWT authentication, role-based access control, and a layered backend architecture.
