@@ -379,7 +379,27 @@ Start MySQL and create the application database:
 CREATE DATABASE IF NOT EXISTS hospital_db;
 ```
 
-Configure the database credentials in the backend application configuration.
+Configure the database credentials through environment variables. The backend also requires a unique JWT signing secret; there is no committed fallback secret.
+
+For Bash:
+```bash
+export DB_URL="jdbc:mysql://localhost:3306/hospital_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+export DB_USERNAME="root"
+export DB_PASSWORD=""
+export JWT_SECRET="$(openssl rand -base64 48)"
+```
+
+For PowerShell:
+```powershell
+$env:DB_URL = "jdbc:mysql://localhost:3306/hospital_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+$env:DB_USERNAME = "root"
+$env:DB_PASSWORD = ""
+$bytes = New-Object byte[] 48
+[Security.Cryptography.RandomNumberGenerator]::Fill($bytes)
+$env:JWT_SECRET = [Convert]::ToBase64String($bytes)
+```
+
+Keep these values in your local environment or a secrets manager. Never commit real secrets to Git.
 
 ### 2. Start the Backend
 
