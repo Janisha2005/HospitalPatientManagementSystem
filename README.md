@@ -447,20 +447,9 @@ The production frontend is bundled using Vite.
 
 ## Demo Account
 
-The project contains fictional demonstration data for local development and demonstration purposes.
+The project includes fictional demonstration accounts for local development. Create or reset demo credentials through the application's local setup process; credentials are intentionally not published in this README.
 
-| Role            | Username             | Password           | Name               |
-| --------------- | -------------------- | ------------------ | ------------------ |
-| ADMIN           | `admin`              | `Admin@123`        | Janisha S          |
-| DOCTOR          | `doc_smith`          | `Doctor@123`       | Dr. Arjun Krishnan |
-| DOCTOR          | `doc_davis`          | `Doctor@123`       | Dr. Sunita Rao     |
-| NURSE           | `nurse_joy`          | `Nurse@123`        | Anitha Raman       |
-| RECEPTIONIST    | `receptionist_clara` | `Receptionist@123` | Kavitha Menon      |
-| PHARMACIST      | `pharmacist_rahul`   | `Pharmacist@123`   | Rahul Verma        |
-| BILLING OFFICER | `billing_vikram`     | `Billing@123`      | Vikram Malhotra    |
-| PATIENT         | `patient_john`       | `Patient@123`      | Arun Kumar         |
-
-> These credentials are intended for local/demo use. Change or remove demo credentials before deploying the application publicly.
+Do not reuse demo credentials in production. Before any public deployment, replace seeded accounts and passwords, configure secrets through environment variables, and verify that no credentials are committed to source control.
 
 ---
 
