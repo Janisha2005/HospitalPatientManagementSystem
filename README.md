@@ -379,7 +379,7 @@ Start MySQL and create the application database:
 CREATE DATABASE IF NOT EXISTS hospital_db;
 ```
 
-Configure the database credentials in the backend application configuration.
+Configure the database credentials using `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` environment variables. Set `JWT_SECRET` to a randomly generated secret of at least 32 bytes before starting the backend; the application intentionally has no built-in production JWT secret.
 
 ### 2. Start the Backend
 
